@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'login_options.dart';
+import 'profile.dart';
 
 class AccountNavigation extends StatefulWidget {
   const AccountNavigation({super.key});
@@ -39,7 +40,13 @@ class _AccountNavigationState extends State<AccountNavigation> {
                   ),
                   const SizedBox(height: 15),
                   TextButton( 
-                        onPressed: () {},
+                        onPressed: () {
+                          Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (context) => const Profile(),
+                            ),
+                          );
+                        },
                         child: 
                           Text(
                             'Profile',
