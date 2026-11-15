@@ -44,7 +44,7 @@ class _ProfileState extends State<Profile> {
                 children: [
                   Text(
                     'Account',
-                    style: Theme.of(context).textTheme.headlineSmall,
+                    style: Theme.of(context).textTheme.headlineMedium,
                   ),
                   Row(
                     children: [
@@ -52,7 +52,7 @@ class _ProfileState extends State<Profile> {
                         'Username: ',
                       ),
                       SizedBox(
-                        width: double.infinity,
+                        width: 100,
                         height: 70,
                         child: Image.asset(
                           'assets/images/placeholder-image.png',
