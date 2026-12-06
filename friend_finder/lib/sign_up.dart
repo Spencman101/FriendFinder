@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'main.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 
 class SignUp extends StatefulWidget {
@@ -26,6 +28,24 @@ class _SignUpState extends State<SignUp> {
   _passwordController.dispose();
   _confirmPasswordController.dispose();
   super.dispose();
+  }
+
+  Future<void> _signUp() async {
+  // First: check that required fields are filled in
+  // and that the password and confirmation match.
+
+    final credential =
+        await FirebaseAuth.instance.createUserWithEmailAndPassword(
+      email: _emailController.text.trim(),
+      password: _passwordController.text,
+    );
+
+    final user = credential.user!;
+    await FirebaseFirestore.instance.collection('users').doc(user.uid).set({
+      'name': _nameController.text.trim(),
+      'username': _usernameController.text.trim(),
+      'email': _emailController.text.trim(),
+    });
   }
 
   @override
@@ -86,7 +106,7 @@ class _SignUpState extends State<SignUp> {
                       ),
                       validator: (value) {
                         if (value == null || value.trim().isEmpty) {
-                          return 'Please enter your name';
+                          return 'Please enter your username';
                         }
                         return null;
                       },
@@ -142,7 +162,7 @@ class _SignUpState extends State<SignUp> {
                       ),
                       validator: (value) {
                         if (value == null || value.trim().isEmpty) {
-                          return 'Please enter your password';
+                          return 'Please re-enter your password';
                         }
                         return null;
                       },
@@ -156,12 +176,12 @@ class _SignUpState extends State<SignUp> {
                           if (!_formKey.currentState!.validate()) {
                             return;
                           }
-                          Navigator.of(context).push(
-                            MaterialPageRoute<void>(
-                              builder: (context) =>
-                                  const MyHomePage(title: 'FriendFinder'),
-                            ),
-                          );
+                          _signUp().then((_) {
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(builder: (context) => const MyHomePage(title: 'Friend Finder',)),
+                            );
+                          });
                         },
                         child: Text('Sign Up'),
                       ),
