@@ -113,7 +113,7 @@ class _SignUpState extends State<SignUp> {
                     ),
                     const SizedBox(height: 15),
                     TextFormField(
-                      controller: _confirmPasswordController,
+                      controller: _passwordController,
                       obscureText: _obscurePassword,
                       decoration: InputDecoration(
                         hintText: 'Confirm Password',
