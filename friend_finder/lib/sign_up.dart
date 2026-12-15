@@ -57,6 +57,7 @@ class _SignUpState extends State<SignUp> {
           'name': _nameController.text.trim(),
           'username': _usernameController.text.trim(),
           'email': email,
+          'interests': <String>[],
           'createdAt': FieldValue.serverTimestamp(),
         });
       } on FirebaseException catch (error) {
