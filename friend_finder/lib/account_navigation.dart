@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'login_options.dart';
 import 'profile.dart';
-import 'interests_page.dart';
 
 class AccountNavigation extends StatefulWidget {
   const AccountNavigation({super.key});
@@ -53,15 +52,12 @@ class _AccountNavigationState extends State<AccountNavigation> {
                             'Profile',
                           )
                   ),
-                  TextButton(
-                    onPressed: () {
-                      Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (context) => const InterestsPage(),
-                        ),
-                      );
-                    },
-                    child: const Text('Interests'),
+                  TextButton( 
+                        onPressed: () {},
+                        child: 
+                          Text(
+                            'Interests',
+                          )
                   ),
                   TextButton( 
                         onPressed: () {},
